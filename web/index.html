@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Research Agent</title>
+    <link rel="stylesheet" href="/styles.css">
+  </head>
+  <body>
+    <main class="shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">R</span>
+          <span>Research<span class="brand-accent">AI</span></span>
+        </div>
+        <nav class="nav" aria-label="Primary navigation">
+          <button class="nav-item active" id="agent-nav" type="button"><span>◇</span> Jarvis Agent</button>
+          <button class="nav-item" id="research-nav" type="button"><span>⌕</span> Research</button>
+          <button class="nav-item" id="library-button" type="button"><span>▤</span> Library</button>
+        </nav>
+        <div class="sidebar-footer">
+          <span class="live-dot"></span>
+          <span>Agent online</span>
+        </div>
+      </aside>
+
+      <section class="workspace">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">AI research workspace</p>
+            <h1>Explore knowledge</h1>
+          </div>
+          <div class="topbar-actions">
+            <span id="model-status" class="model-status">Checking local model...</span>
+            <button id="clear-button" class="ghost-button" type="button">Clear library</button>
+          </div>
+        </header>
+
+        <section id="agent-view" class="agent-view">
+          <div class="agent-heading">
+            <div>
+              <p class="section-label">Personal AI operating system</p>
+              <h2>Ask Jarvis</h2>
+            </div>
+            <button id="voice-button" class="voice-button" type="button" title="Voice input">◉ Voice</button>
+          </div>
+          <div id="chat-messages" class="chat-messages" aria-live="polite">
+            <article class="chat-message assistant">
+              <span class="chat-avatar">J</span>
+              <p>Hello. I can chat, explain code, inspect the project, edit supported files, and run tests.</p>
+            </article>
+          </div>
+          <form id="chat-form" class="chat-form">
+            <select id="agent-mode" aria-label="Agent mode">
+              <option value="chat">Chat</option>
+              <option value="coding">Coding agent</option>
+            </select>
+            <input id="chat-input" type="text" minlength="2" required
+                   placeholder="Ask Jarvis anything or describe a code task">
+            <button id="chat-send" type="submit">Send <b>→</b></button>
+          </form>
+        </section>
+
+        <div id="research-view" class="research-view hidden">
+        <section class="search-panel">
+          <form id="research-form">
+            <label for="topic">What do you want to research?</label>
+            <div class="search-row">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input id="topic" name="topic" type="text" minlength="3" required
+                     placeholder="Try artificial intelligence, climate, or health">
+              <button id="submit-button" type="submit">
+                <span>Search</span>
+                <b aria-hidden="true">→</b>
+              </button>
+            </div>
+          </form>
+          <div class="suggestions" aria-label="Suggested topics">
+            <button type="button" data-topic="Artificial intelligence">Artificial intelligence</button>
+            <button type="button" data-topic="Climate change">Climate change</button>
+            <button type="button" data-topic="Quantum computing">Quantum computing</button>
+          </div>
+        </section>
+
+        <div class="results-header">
+          <div>
+            <p class="section-label">Results</p>
+            <h2 id="status" role="status">Ready to discover</h2>
+          </div>
+          <select id="sort-select" aria-label="Sort results">
+            <option value="default">Most relevant</option>
+            <option value="newest">Newest record</option>
+            <option value="az">Title A–Z</option>
+          </select>
+        </div>
+        <div id="results" class="results"></div>
+        </div>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
